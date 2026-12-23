@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: orderManagement
+  datasource:
+    # Default is an in-memory H2 database, so the app runs with no setup.
+    # Set DB_URL, DB_USERNAME and DB_PASSWORD to use MySQL instead.
+    url: "${DB_URL:jdbc:h2:mem:orders;MODE=MySQL;DATABASE_TO_UPPER=FALSE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1}"
+    username: "${DB_USERNAME:sa}"
+    password: "${DB_PASSWORD:}"
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # Flyway owns the schema
+      naming:
+        # Keep table names exactly as written in the entities (PascalCase).
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  flyway:
+    table: FlywaySchemaHistory
+
+server:
+  port: ${PORT:8080}
+
+app:
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+  admin-password: "${ADMIN_PASSWORD:}"
+  company:
+    name: Autoparts Demo Components
+    gstin: 27AAAAA0000A1Z5
+    address: Plot 10, Sample Industrial Area, Pune, Maharashtra
+  jwt:
+    # Needs at least 32 characters. Left empty, a random key is made at each start.
+    secret: "${JWT_SECRET:}"
+    expiry-minutes: 120
+  cors:
+    allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500}"

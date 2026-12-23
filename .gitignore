@@ -1,0 +1,7 @@
+target/
+.env
+.vscode/
+.idea/
+.vercel/
+node_modules/
+*.log
